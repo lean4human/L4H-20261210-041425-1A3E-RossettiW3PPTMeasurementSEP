@@ -24,6 +24,30 @@
           "value": "该测量达到三量子比特 W 态在 PPT 测量类中的最小观测熵。若它属于 SEP，则可分测量类也能达到同一数值。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero effect is represented by scale zero and a normalized product state. A zero weight is allowed, and an empty index cannot satisfy the weight sum of one. Positive product terms of trace zero vanish.",
+        "correspondence": {
+          "conclusion": "The Lean proposition positively asserts SEP membership as the conjunction of the first and complementary effects being fully separable. The fixed TrureTuring result gives a disproof of that conjunction.",
+          "correspondence": "Computational strings index the matrix rows and columns. Rank-one outer products identify the projectors, and the product of local matrix entries represents each simple tensor in the separable-state mixture.",
+          "definitions": "Pages 21 and 22 specify the W and anti-W vectors and their projectors. Definition 16 and Eq. (35) specify separable states, and the positive product sums in Eq. (62) specify SEP effects.",
+          "hypotheses": "The setting is exactly three ordered qubits, with the numerical coefficients of Eqs. (79) and (83) and the second outcome fixed as the identity minus the first. PPT optimality identifies the example in the paper.",
+          "reviewer": "site-review-55ZrSVBHH5ypyvdTpvrgAJ1W4lJjNkLp7aZSWQ3vu9c",
+          "scope": "The target is membership of one prescribed POVM. Its refutation still leaves the analytic SEP and LOCC values for the W state and attainment by a different SEP POVM as separate questions.",
+          "source_statement": "Section X, subsection 4, printed and PDF page 23, left column, following Eq. (83), explicitly equates membership with both effects being fully separable and ends by asking whether the pair belongs to SEP."
+        },
+        "dependencies": "Target.lean imports Mathlib for complex matrices, matrix order, finite sums and products, and real square roots. The solution imports the fixed TrureTuring result to discharge the negation of the same proposition.",
+        "domains": "Rows and columns range over Fin 3 → Fin 2. Each local state is a positive semidefinite complex two-by-two matrix with trace one. The mixture and effect scaling parameters are real.",
+        "evidence": {
+          "audit_sha256": "995444d21b09dfd7073eac14353152893b381239be9046b8ff8a1b64230bb7e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "143ef9605e3462630ac34c437dbaefd292aa1e3ab2cb047c87b434356d5f27b2"
+        },
+        "nonvacuity": "The tuple of coefficients fixes the paper's explicit measurement. The definitions admit ordinary product density matrices, for example the projector onto the all-zero basis vector, and each effect has a substantive existence requirement.",
+        "preparer": "site-publication-5f8efe5958eda1a9fcae80bf5dca95f749ddfb97",
+        "reviewer": "site-review-55ZrSVBHH5ypyvdTpvrgAJ1W4lJjNkLp7aZSWQ3vu9c",
+        "source_sha256": "ef14065319e709dd854d53435cd504c6077fafe9d70a267887d4611963b55f74",
+        "target_digest": "a98c13be7511146bbc2c0db1460040e36b04ec3f3fba611401ba95d34abaef14"
+      },
       "source": {
         "authors": [
           "Leonardo Rossetti",
@@ -37,7 +61,7 @@
         "revision": "5f8efe5958eda1a9fcae80bf5dca95f749ddfb97",
         "sha256": "ef14065319e709dd854d53435cd504c6077fafe9d70a267887d4611963b55f74"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a98c13be7511146bbc2c0db1460040e36b04ec3f3fba611401ba95d34abaef14"
     }
   }

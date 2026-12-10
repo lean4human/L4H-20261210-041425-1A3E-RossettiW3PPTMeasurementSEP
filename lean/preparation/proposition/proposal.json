@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "On $(\\mathbb C^2)^{\\otimes 3}$ with ordered computational basis $|abc\\rangle$, define",
+      "id": "three-qubit-basis",
+      "lean_fragment": "abbrev RossettiW3SEP.Basis := Fin 3 → Fin 2\nabbrev RossettiW3SEP.Mat := Matrix RossettiW3SEP.Basis RossettiW3SEP.Basis ℂ\n\nnoncomputable def RossettiW3SEP.ket (x : RossettiW3SEP.Basis) : RossettiW3SEP.Basis → ℂ :=\n  Pi.single x 1\n\nnoncomputable def RossettiW3SEP.proj (v : RossettiW3SEP.Basis → ℂ) : RossettiW3SEP.Mat :=\n  Matrix.vecMulVec v (star v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|W_3\\rangle=\\frac{|100\\rangle+|010\\rangle+|001\\rangle}{\\sqrt{3}},\n\\qquad\n|\\overline{W}_3\\rangle=\\frac{|011\\rangle+|101\\rangle+|110\\rangle}{\\sqrt{3}}.",
+      "id": "w-and-anti-w-vectors",
+      "lean_fragment": "noncomputable def RossettiW3SEP.W3 : RossettiW3SEP.Basis → ℂ :=\n  ((Real.sqrt (1 / 3) : ℝ) : ℂ) •\n    (RossettiW3SEP.ket ![1, 0, 0] + RossettiW3SEP.ket ![0, 1, 0] +\n      RossettiW3SEP.ket ![0, 0, 1])\n\nnoncomputable def RossettiW3SEP.W3bar : RossettiW3SEP.Basis → ℂ :=\n  ((Real.sqrt (1 / 3) : ℝ) : ℂ) •\n    (RossettiW3SEP.ket ![0, 1, 1] + RossettiW3SEP.ket ![1, 0, 1] +\n      RossettiW3SEP.ket ![1, 1, 0])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_j$ be the projector onto the span of the basis vectors with exactly $j$ ones, for $j=1,2$.",
+      "id": "weight-space-projectors",
+      "lean_fragment": "noncomputable def RossettiW3SEP.P1 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj (RossettiW3SEP.ket ![1, 0, 0]) +\n    RossettiW3SEP.proj (RossettiW3SEP.ket ![0, 1, 0]) +\n    RossettiW3SEP.proj (RossettiW3SEP.ket ![0, 0, 1])\n\nnoncomputable def RossettiW3SEP.P2 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj (RossettiW3SEP.ket ![0, 1, 1]) +\n    RossettiW3SEP.proj (RossettiW3SEP.ket ![1, 0, 1]) +\n    RossettiW3SEP.proj (RossettiW3SEP.ket ![1, 1, 0])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nQ_1&=|W_3\\rangle\\langle W_3|,&\nQ_2&=|\\overline{W}_3\\rangle\\langle\\overline{W}_3|,\\\\\nQ_3&=P_1-Q_1,& Q_4&=P_2-Q_2,\\\\\nQ_5&=|000\\rangle\\langle 000|,& Q_6&=|111\\rangle\\langle 111|.\n\\end{aligned}",
+      "id": "six-invariant-projectors",
+      "lean_fragment": "noncomputable def RossettiW3SEP.Q1 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj RossettiW3SEP.W3\n\nnoncomputable def RossettiW3SEP.Q2 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj RossettiW3SEP.W3bar\n\nnoncomputable def RossettiW3SEP.Q3 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.P1 - RossettiW3SEP.Q1\n\nnoncomputable def RossettiW3SEP.Q4 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.P2 - RossettiW3SEP.Q2\n\nnoncomputable def RossettiW3SEP.Q5 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj (RossettiW3SEP.ket ![0, 0, 0])\n\nnoncomputable def RossettiW3SEP.Q6 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj (RossettiW3SEP.ket ![1, 1, 1])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M'=Q_1+\\tfrac{1}{2} Q_2+0Q_3+0Q_4+\\tfrac{2}{3} Q_5+\\tfrac{1}{12}Q_6.",
+      "id": "first-effect",
+      "lean_fragment": "noncomputable def RossettiW3SEP.Mprime : RossettiW3SEP.Mat :=\n  RossettiW3SEP.Q1 + (1 / 2 : ℂ) • RossettiW3SEP.Q2 +\n    (0 : ℂ) • RossettiW3SEP.Q3 + (0 : ℂ) • RossettiW3SEP.Q4 +\n    (2 / 3 : ℂ) • RossettiW3SEP.Q5 + (1 / 12 : ℂ) • RossettiW3SEP.Q6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where each $\\sigma_{j,i}$ is a positive semidefinite one-qubit density matrix of trace one.",
+      "id": "local-density-factors",
+      "lean_fragment": "def RossettiW3SEP.DensityState :=\n  {ρ : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite convex combination of $\\sigma_{j,1}\\otimes\\sigma_{j,2}\\otimes\\sigma_{j,3}$",
+      "id": "finite-convex-product-mixture",
+      "lean_fragment": "def RossettiW3SEP.IsFullySeparableLocal (ρ : RossettiW3SEP.Mat) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → Fin 3 → RossettiW3SEP.DensityState),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$I$ is the identity on the three-qubit space. An effect is fully separable if it is a nonnegative real multiple of a finite convex combination of $\\sigma_{j,1}\\otimes\\sigma_{j,2}\\otimes\\sigma_{j,3}$, where each $\\sigma_{j,i}$ is a positive semidefinite one-qubit density matrix of trace one. The two effects may have different coefficients and decompositions. This is equivalent to the finite sums of positive product operators in Eq. (62).",
+      "id": "separable-effect",
+      "lean_fragment": "def RossettiW3SEP.IsSEPEffect (E : RossettiW3SEP.Mat) : Prop :=\n  ∃ (c : ℝ) (ρ : RossettiW3SEP.Mat),\n    0 ≤ c ∧ RossettiW3SEP.IsFullySeparableLocal ρ ∧ E = (c : ℂ) • ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $(M',I-M')$ belong to the class of separable measurements (SEP)? Equivalently, are $M'$ and $I-M'$ both fully separable across the three individual qubits?",
+      "id": "both-outcomes-in-sep",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  RossettiW3SEP.IsSEPEffect RossettiW3SEP.Mprime ∧\n    RossettiW3SEP.IsSEPEffect (1 - RossettiW3SEP.Mprime)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f8efe5958eda1a9fcae80bf5dca95f749ddfb97",
+  "reading": {
+    "en": {
+      "contribution": "The formal target checks membership of the specific POVM in SEP by requiring independent separable decompositions of both effects. The fixed TrureTuring result answers this membership question negatively through the complementary effect.",
+      "credit": "Leonardo Rossetti, Stefano Mancini, Andreas Winter and Joseph Schindler posed the question in their arXiv v1 preprint. The later formal refutation is credited to TrureTuring at the fixed revision identified in the source reference.",
+      "motivation": "The stated two-outcome measurement attains the PPT observational-entropy minimum for the three-qubit W state. If both effects were fully separable, that same observational entropy would be achievable with a SEP measurement.",
+      "statement": "On $(\\mathbb C^2)^{\\otimes 3}$ with ordered computational basis $|abc\\rangle$, define\n\n$$\n|W_3\\rangle=\\frac{|100\\rangle+|010\\rangle+|001\\rangle}{\\sqrt{3}},\n\\qquad\n|\\overline{W}_3\\rangle=\\frac{|011\\rangle+|101\\rangle+|110\\rangle}{\\sqrt{3}}.\n$$\n\nLet $P_j$ be the projector onto the span of the basis vectors with exactly $j$ ones, for $j=1,2$. Set\n\n$$\n\\begin{aligned}\nQ_1&=|W_3\\rangle\\langle W_3|,&\nQ_2&=|\\overline{W}_3\\rangle\\langle\\overline{W}_3|,\\\\\nQ_3&=P_1-Q_1,& Q_4&=P_2-Q_2,\\\\\nQ_5&=|000\\rangle\\langle 000|,& Q_6&=|111\\rangle\\langle 111|.\n\\end{aligned}\n$$\n\nThe paper gives the two-outcome PPT measurement $(M',I-M')$ with\n\n$$\nM'=Q_1+\\tfrac{1}{2} Q_2+0Q_3+0Q_4+\\tfrac{2}{3} Q_5+\\tfrac{1}{12}Q_6.\n$$\n\nDoes $(M',I-M')$ belong to the class of separable measurements (SEP)? Equivalently, are $M'$ and $I-M'$ both fully separable across the three individual qubits?",
+      "title": "Is the optimal three-qubit W-state PPT measurement separable?"
+    },
+    "zh": {
+      "contribution": "形式命题针对论文指定的 POVM，要求两个效应各自有完全可分分解。TrureTuring 的固定声明通过排除补效应的完全可分分解否证该成员资格。",
+      "credit": "Leonardo Rossetti、Stefano Mancini、Andreas Winter 与 Joseph Schindler 在 arXiv 预印本 v1 提出原问题。后续形式化否证归于引文中所列固定提交的 TrureTuring。",
+      "motivation": "论文给出的二结果测量达到三量子比特 W 态在 PPT 测量中的观测熵最小值。若两个效应都完全可分，同一观测熵数值也能由 SEP 测量达到。",
+      "statement": "在三量子比特空间 $(\\mathbb C^2)^{\\otimes 3}$ 上，按顺序记计算基为 $|abc\\rangle$，定义\n\n$$\n|W_3\\rangle=\\frac{|100\\rangle+|010\\rangle+|001\\rangle}{\\sqrt{3}},\n\\qquad\n|\\overline{W}_3\\rangle=\\frac{|011\\rangle+|101\\rangle+|110\\rangle}{\\sqrt{3}}.\n$$\n\n对 $j=1,2$，令 $P_j$ 为恰有 $j$ 个比特为 $1$ 的计算基向量所张成子空间上的投影。令\n\n$$\n\\begin{aligned}\nQ_1&=|W_3\\rangle\\langle W_3|,&\nQ_2&=|\\overline{W}_3\\rangle\\langle\\overline{W}_3|,\\\\\nQ_3&=P_1-Q_1,& Q_4&=P_2-Q_2,\\\\\nQ_5&=|000\\rangle\\langle 000|,& Q_6&=|111\\rangle\\langle 111|.\n\\end{aligned}\n$$\n\n论文给出的二结果 PPT 测量为 $(M',I-M')$，其中\n\n$$\nM'=Q_1+\\tfrac{1}{2} Q_2+0Q_3+0Q_4+\\tfrac{2}{3} Q_5+\\tfrac{1}{12}Q_6.\n$$\n\n$(M',I-M')$ 是否属于可分测量类（SEP）？等价地，$M'$ 和 $I-M'$ 是否都关于三个单量子比特张量因子完全可分？",
+      "title": "三量子比特 W 态的最优 PPT 测量是否可分？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041425-1A3E-RossettiW3PPTMeasurementSEP",
+  "review_scope": {
+    "boundary_cases": "A zero effect is represented by scale zero and a normalized product state. A zero weight is allowed, and an empty index cannot satisfy the weight sum of one. Positive product terms of trace zero vanish.",
+    "correspondence": {
+      "conclusion": "The Lean proposition positively asserts SEP membership as the conjunction of the first and complementary effects being fully separable. The fixed TrureTuring result gives a disproof of that conjunction.",
+      "correspondence": "Computational strings index the matrix rows and columns. Rank-one outer products identify the projectors, and the product of local matrix entries represents each simple tensor in the separable-state mixture.",
+      "definitions": "Pages 21 and 22 specify the W and anti-W vectors and their projectors. Definition 16 and Eq. (35) specify separable states, and the positive product sums in Eq. (62) specify SEP effects.",
+      "hypotheses": "The setting is exactly three ordered qubits, with the numerical coefficients of Eqs. (79) and (83) and the second outcome fixed as the identity minus the first. PPT optimality identifies the example in the paper.",
+      "reviewer": "site-review-55ZrSVBHH5ypyvdTpvrgAJ1W4lJjNkLp7aZSWQ3vu9c",
+      "scope": "The target is membership of one prescribed POVM. Its refutation still leaves the analytic SEP and LOCC values for the W state and attainment by a different SEP POVM as separate questions.",
+      "source_statement": "Section X, subsection 4, printed and PDF page 23, left column, following Eq. (83), explicitly equates membership with both effects being fully separable and ends by asking whether the pair belongs to SEP."
+    },
+    "dependencies": "Target.lean imports Mathlib for complex matrices, matrix order, finite sums and products, and real square roots. The solution imports the fixed TrureTuring result to discharge the negation of the same proposition.",
+    "domains": "Rows and columns range over Fin 3 → Fin 2. Each local state is a positive semidefinite complex two-by-two matrix with trace one. The mixture and effect scaling parameters are real.",
+    "nonvacuity": "The tuple of coefficients fixes the paper's explicit measurement. The definitions admit ordinary product density matrices, for example the projector onto the all-zero basis vector, and each effect has a substantive existence requirement.",
+    "preparer": "site-publication-5f8efe5958eda1a9fcae80bf5dca95f749ddfb97",
+    "reviewer": "site-review-55ZrSVBHH5ypyvdTpvrgAJ1W4lJjNkLp7aZSWQ3vu9c",
+    "source_sha256": "ef14065319e709dd854d53435cd504c6077fafe9d70a267887d4611963b55f74",
+    "target_digest": "a98c13be7511146bbc2c0db1460040e36b04ec3f3fba611401ba95d34abaef14"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leonardo Rossetti",
+      "Stefano Mancini",
+      "Andreas Winter",
+      "Joseph Schindler"
+    ],
+    "locator": "§ X, “4. W states”, printed and PDF p. 23, left column, the paragraph following Eq. (83) ending “leaving open the question of whether (M′, 𝟙 − M′) belongs to the SEP class.”",
+    "path": "README.md",
+    "prior_credit": "Leonardo Rossetti, Stefano Mancini, Andreas Winter and Joseph Schindler posed the problem in arXiv:2510.10058v1. TrureTuring provides the fixed formal refutation. The fixed declaration refutes the conjunction by ruling out a fully separable decomposition for the complementary effect.",
+    "revision": "5f8efe5958eda1a9fcae80bf5dca95f749ddfb97",
+    "sha256": "ef14065319e709dd854d53435cd504c6077fafe9d70a267887d4611963b55f74"
+  },
+  "source_digest": "ef14065319e709dd854d53435cd504c6077fafe9d70a267887d4611963b55f74",
+  "sources": {
+    "README.md": {
+      "sha256": "ef14065319e709dd854d53435cd504c6077fafe9d70a267887d4611963b55f74"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/- The matrix definitions follow arXiv:2510.10058v1, pp. 21–23, and the\n   TrureTuring RossettiW3PPTMeasurement file at 60e05b8f00446405fcf3d4251896a4c004852ef7. -/\n\nabbrev RossettiW3SEP.Basis := Fin 3 → Fin 2\nabbrev RossettiW3SEP.Mat := Matrix RossettiW3SEP.Basis RossettiW3SEP.Basis ℂ\n\nnoncomputable def RossettiW3SEP.ket (x : RossettiW3SEP.Basis) : RossettiW3SEP.Basis → ℂ :=\n  Pi.single x 1\n\nnoncomputable def RossettiW3SEP.proj (v : RossettiW3SEP.Basis → ℂ) : RossettiW3SEP.Mat :=\n  Matrix.vecMulVec v (star v)\n\nnoncomputable def RossettiW3SEP.W3 : RossettiW3SEP.Basis → ℂ :=\n  ((Real.sqrt (1 / 3) : ℝ) : ℂ) •\n    (RossettiW3SEP.ket ![1, 0, 0] + RossettiW3SEP.ket ![0, 1, 0] +\n      RossettiW3SEP.ket ![0, 0, 1])\n\nnoncomputable def RossettiW3SEP.W3bar : RossettiW3SEP.Basis → ℂ :=\n  ((Real.sqrt (1 / 3) : ℝ) : ℂ) •\n    (RossettiW3SEP.ket ![0, 1, 1] + RossettiW3SEP.ket ![1, 0, 1] +\n      RossettiW3SEP.ket ![1, 1, 0])\n\nnoncomputable def RossettiW3SEP.P1 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj (RossettiW3SEP.ket ![1, 0, 0]) +\n    RossettiW3SEP.proj (RossettiW3SEP.ket ![0, 1, 0]) +\n    RossettiW3SEP.proj (RossettiW3SEP.ket ![0, 0, 1])\n\nnoncomputable def RossettiW3SEP.P2 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj (RossettiW3SEP.ket ![0, 1, 1]) +\n    RossettiW3SEP.proj (RossettiW3SEP.ket ![1, 0, 1]) +\n    RossettiW3SEP.proj (RossettiW3SEP.ket ![1, 1, 0])\n\nnoncomputable def RossettiW3SEP.Q1 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj RossettiW3SEP.W3\n\nnoncomputable def RossettiW3SEP.Q2 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj RossettiW3SEP.W3bar\n\nnoncomputable def RossettiW3SEP.Q3 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.P1 - RossettiW3SEP.Q1\n\nnoncomputable def RossettiW3SEP.Q4 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.P2 - RossettiW3SEP.Q2\n\nnoncomputable def RossettiW3SEP.Q5 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj (RossettiW3SEP.ket ![0, 0, 0])\n\nnoncomputable def RossettiW3SEP.Q6 : RossettiW3SEP.Mat :=\n  RossettiW3SEP.proj (RossettiW3SEP.ket ![1, 1, 1])\n\n/-- The first effect of the POVM from Eqs. (79) and (83). -/\nnoncomputable def RossettiW3SEP.Mprime : RossettiW3SEP.Mat :=\n  RossettiW3SEP.Q1 + (1 / 2 : ℂ) • RossettiW3SEP.Q2 +\n    (0 : ℂ) • RossettiW3SEP.Q3 + (0 : ℂ) • RossettiW3SEP.Q4 +\n    (2 / 3 : ℂ) • RossettiW3SEP.Q5 + (1 / 12 : ℂ) • RossettiW3SEP.Q6\n\n/-- A one-qubit density matrix with trace one. -/\ndef RossettiW3SEP.DensityState :=\n  {ρ : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- A finite convex combination of products of three one-qubit density matrices. -/\ndef RossettiW3SEP.IsFullySeparableLocal (ρ : RossettiW3SEP.Mat) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → Fin 3 → RossettiW3SEP.DensityState),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)\n\n/-- Eq. (62) expressed using a nonnegative real multiple of a separable state. -/\ndef RossettiW3SEP.IsSEPEffect (E : RossettiW3SEP.Mat) : Prop :=\n  ∃ (c : ℝ) (ρ : RossettiW3SEP.Mat),\n    0 ≤ c ∧ RossettiW3SEP.IsFullySeparableLocal ρ ∧ E = (c : ℂ) • ρ\n\ndef wishpool_target_prop : Prop :=\n  RossettiW3SEP.IsSEPEffect RossettiW3SEP.Mprime ∧\n    RossettiW3SEP.IsSEPEffect (1 - RossettiW3SEP.Mprime)\n",
+    "state": "preparing",
+    "target_digest": "a98c13be7511146bbc2c0db1460040e36b04ec3f3fba611401ba95d34abaef14"
+  },
+  "target_id": "proposition"
+}
