@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The indexing includes the all-zero and all-one configurations, which are needed for the fifth and sixth projectors.",
+      "clause": "three-qubit-basis",
+      "conclusion": "The chosen model has eight computational basis vectors and represents an operator by its complex matrix in that basis.",
+      "definitions": "The three coordinates of a function from Fin 3 to Fin 2 are the bits a, b and c. Pi.single gives the normalized computational basis ket at that label. The immediately following proj definition uses Matrix.vecMulVec with star v for the outer-product projector.",
+      "dependencies": "The finite types, the function space, Pi.single and the complex matrix type come from Mathlib and preserve the order of the tensor factors.",
+      "hypotheses": "The local Hilbert spaces are two-dimensional over the complex numbers, and the ordered tensor product has three factors.",
+      "nonvacuity": "Each of the eight labels denotes a distinct basis element, with a one at the selected coordinate and zero elsewhere.",
+      "quantifiers": "Both matrix indices range over all three-bit functions. The dimensions and the ordering of the qubits are fixed.",
+      "scope_and_credit": "This is the three-qubit computational-basis model used by Rossetti, Mancini, Winter and Schindler in their W-state example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The labels 000 and 111 occur in neither superposition. The bar signifies the bit-complement support in the paper.",
+      "clause": "w-and-anti-w-vectors",
+      "conclusion": "Both displayed normalized vectors agree with the inputs to the rank-one projectors in the Lean target.",
+      "definitions": "W3 has support 100, 010 and 001. W3bar has support 011, 101 and 110. The positive normalization sqrt(1/3) equals one over sqrt(3).",
+      "dependencies": "The vectors use the preceding ket definition, complex scalar multiplication and the real positive square root.",
+      "hypotheses": "All six basis vectors are the ordered computational kets, with each of the two triples consisting of orthonormal vectors.",
+      "nonvacuity": "Each vector has squared norm three times one third, so both rank-one projectors use a unit vector.",
+      "quantifiers": "The definitions fix two vectors on the same three-qubit space. Each is a sum of exactly three distinct basis kets.",
+      "scope_and_credit": "The vector on page 21 and the anti-W vector on page 22 are the paper authors' inputs to their invariant-operator calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weight-zero and weight-three vectors are excluded from P1 and P2. The two spans are orthogonal because their basis labels are disjoint.",
+      "clause": "weight-space-projectors",
+      "conclusion": "The two enumerations in Lean give exactly the subspaces in the manuscript and match the original lists on page 22.",
+      "definitions": "P1 sums the three weight-one basis projectors. P2 sums the three weight-two basis projectors, with each summand formed by ket times its conjugate transpose.",
+      "dependencies": "The preceding ket and proj definitions supply Pi.single vectors and outer products using the pointwise conjugate.",
+      "hypotheses": "The computational kets are orthonormal, so the sum of these pairwise orthogonal rank-one projectors projects onto their span.",
+      "nonvacuity": "There are three bit strings at each selected weight, so each projection is onto a three-dimensional subspace.",
+      "quantifiers": "The parameter j takes precisely the values one and two. For each, the projector uses all bit strings of that weight.",
+      "scope_and_credit": "These are the two projectors used in the paper's W-state example to define the residual invariant projectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two residual projectors remain defined even though their coefficients in Mprime vanish. The endpoint projectors act on different kets.",
+      "clause": "six-invariant-projectors",
+      "conclusion": "The six formulas in the manuscript match the six Lean definitions with the same signs, supports and index ordering.",
+      "definitions": "Q1 and Q2 are outer products of W3 and W3bar. Q3 and Q4 subtract those projections from P1 and P2. Q5 and Q6 project onto 000 and 111.",
+      "dependencies": "Lean uses proj with Matrix.vecMulVec and conjugation, the normalized W vectors, and P1 and P2.",
+      "hypotheses": "W3 lies in the weight-one subspace, and W3bar in the weight-two subspace, so each difference gives the corresponding orthogonal residual projector.",
+      "nonvacuity": "The six projectors have ranks one, one, two, two, one and one, covering the eight-dimensional space.",
+      "quantifiers": "The six operators are individually specified by Q1 through Q6. Their basis and coefficients are fixed throughout the proposition.",
+      "scope_and_credit": "The six operators come from the paper authors' invariant decomposition for this W-state example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coefficients of Q3 and Q4 and the unit coefficient of Q1 are preserved. These endpoint coefficients are part of the fixed measurement.",
+      "clause": "first-effect",
+      "conclusion": "The target's first effect equals the specific optimizing effect M′ given by the paper, with exactly the displayed coefficients.",
+      "definitions": "Mprime is the displayed linear combination of the six named projectors. Lean places the real rational values in the complex scalars of the matrix space.",
+      "dependencies": "The identification uses the six preceding projector definitions, the normalization from the trace calculation, and the numerical coefficients of Eq. (83).",
+      "hypotheses": "Normalization in the derivation preceding Eq. (82) sets the Q1 coefficient to one. Eq. (83) fixes the remaining five entries.",
+      "nonvacuity": "The first effect is nonzero since it acts as the identity on W3. The paper explicitly supplies the complementary effect and reports that the pair attains the PPT minimum.",
+      "quantifiers": "There is one fixed Mprime. The coefficients in order from Q1 to Q6 are 1, 1/2, 0, 0, 2/3 and 1/12.",
+      "scope_and_credit": "PPT optimality and the coefficient choice are credited to the paper authors. The Lean target uses their concrete matrix for the SEP question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one factors are permitted as positive semidefinite density matrices. A zero factor in a product from Eq. (62) gives a term that can be discarded.",
+      "clause": "local-density-factors",
+      "conclusion": "The subtype enforces the local density-matrix constraints stated in the README and used in the separable-state formulation of Eq. (35).",
+      "definitions": "DensityState is a subtype expressing a positive semidefinite complex two-by-two matrix and trace equal to one.",
+      "dependencies": "CStarMatrix supplies the positive order on complex matrices, and Matrix.trace is the ordinary trace on the finite local basis.",
+      "hypotheses": "Positivity is in the matrix order. The trace normalization applies to each local factor used in the convex representation.",
+      "nonvacuity": "The one-qubit projector onto the zero computational vector is positive semidefinite and has trace one.",
+      "quantifiers": "Every term of the separable-state mixture has a density factor on each of the three individual qubits.",
+      "scope_and_credit": "The source's Eq. (35) uses density states as its local factors. This target instantiates that convention on each of the three qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual weights can be zero. A zero-length mixture cannot be normalized to sum to one, and a single product with unit weight is allowed.",
+      "clause": "finite-convex-product-mixture",
+      "conclusion": "The predicate expresses exactly a finite convex mixture of products of one-qubit density matrices on the ordered space.",
+      "definitions": "All weights are nonnegative and sum to one. The product over the three coordinatewise matrix entries is the entry of the corresponding simple tensor.",
+      "dependencies": "Finite sums and products over Fin indices and ordinary matrix entry equality implement the source's tensor-product mixture.",
+      "hypotheses": "The three local factors in each product satisfy the density-state subtype. Each weight is real and is cast into the complex matrix entries.",
+      "nonvacuity": "A tensor product of any three local density matrices gives a witness with k equal to one and the unique weight equal to one.",
+      "quantifiers": "The witnesses are a finite size k, a real weight per index and one local state for every pair of term and qubit indices. The equality ranges over every matrix entry.",
+      "scope_and_credit": "The condition is full separability across the three individual qubits, as in the page 23 question and Definition 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect has scale zero and can use any normalized product state. A product term with a positive factor of trace zero vanishes.",
+      "clause": "separable-effect",
+      "conclusion": "The equality with a nonnegative multiple of a separable state is equivalent to Eq. (62) in the finite three-qubit space. In the other direction each scaled weight can be absorbed into one local positive factor.",
+      "definitions": "A factor of nonzero trace in a positive product sum can be trace-normalized. Products of local traces become nonnegative weights before normalizing by the total scale.",
+      "dependencies": "The effect predicate depends on the local separable-state predicate and real scaling of complex matrices. Its equivalence to Eq. (62) uses trace normalization of positive matrices.",
+      "hypotheses": "The source requires positive product factors. A nonzero positive semidefinite factor has positive trace, so each such normalization is defined.",
+      "nonvacuity": "A positive multiple of an arbitrary product density matrix supplies an explicit witness for the generic effect predicate.",
+      "quantifiers": "For each given effect the predicate existentially chooses a nonnegative real scale and a fully separable state. The two effects can have different witnesses.",
+      "scope_and_credit": "Eq. (62) and the sentence immediately following it are the paper authors' definition of SEP effects. The formal predicate spells out that proportionality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Membership requires a separable decomposition for each effect, including a zero effect if it were present. Failure for the complementary effect suffices to refute the pair's membership.",
+      "clause": "both-outcomes-in-sep",
+      "conclusion": "The proposition asserts the positive SEP membership asked about on page 23. The cited upstream result negates the conjunction by using its second component.",
+      "definitions": "The numeral 1 in the matrix ring denotes the identity on the ordered eight-dimensional space. The second effect is exactly 1 minus Mprime.",
+      "dependencies": "The proposition uses both the concrete matrix Mprime and the effect predicate. The solution refers to the fixed upstream claim and result for the same conjunction.",
+      "hypotheses": "The W-state measurement from Eqs. (79) and (83) is fixed. The two effects and their normalization are specified by their concrete matrix definitions.",
+      "nonvacuity": "Both effects are fixed matrices. Their sum is the identity, and the complement acts as the identity on the residual projector ranges with coefficient zero in Mprime.",
+      "quantifiers": "The claim concerns both members of a single ordered pair of effects. Each side of the conjunction binds its own decomposition through IsSEPEffect.",
+      "scope_and_credit": "The four paper authors posed the membership question. TrureTuring supplied its later fixed formal refutation. The analytic SEP optimum and alternative optimizers are separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "143ef9605e3462630ac34c437dbaefd292aa1e3ab2cb047c87b434356d5f27b2",
+  "repository": "lean4human/L4H-20261210-041425-1A3E-RossettiW3PPTMeasurementSEP",
+  "reviewer_operation": "site-review-55ZrSVBHH5ypyvdTpvrgAJ1W4lJjNkLp7aZSWQ3vu9c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the fixed three-qubit basis, the two vectors, the weight subspaces, all six projectors and all coefficients, the local density constraints, the finite convex mixture, the effect scale and the conjunction on the two outcomes. The page 23 paragraph expressly asks for both effects to be fully separable. Eq. (35) and Eq. (62) yield the same effect predicate after trace normalization, including scale zero for the zero effect. PPT optimality locates the concrete POVM in the source. The requested judgment is its SEP membership with separate decomposition witnesses for each effect. In this renewed source audit, every decoded excerpt and Lean fragment is checked as an exact continuous substring of the pinned README.md and Target.lean, respectively. The first Lean anchor includes proj, the rank-one outer-product helper used by the projector clauses. The fixed result at lines 381–386 applies separable_mass_ratio to the complement and combines mass1 = 2 and mass2 = 5/2 with the necessary mass2 = 2 * mass1 relation. It thereby refutes the stated conjunction.",
+  "source_digest": "ef14065319e709dd854d53435cd504c6077fafe9d70a267887d4611963b55f74",
+  "target_id": "proposition"
+}
