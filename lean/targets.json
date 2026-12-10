@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041425-1A3E-RossettiW3PPTMeasurementSEP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "On $(\\mathbb C^2)^{\\otimes 3}$ with ordered computational basis $|abc\\rangle$, define\n\n$$\n|W_3\\rangle=\\frac{|100\\rangle+|010\\rangle+|001\\rangle}{\\sqrt{3}},\n\\qquad\n|\\overline{W}_3\\rangle=\\frac{|011\\rangle+|101\\rangle+|110\\rangle}{\\sqrt{3}}.\n$$\n\nLet $P_j$ be the projector onto the span of the basis vectors with exactly $j$ ones, for $j=1,2$. Set\n\n$$\n\\begin{aligned}\nQ_1&=|W_3\\rangle\\langle W_3|,&\nQ_2&=|\\overline{W}_3\\rangle\\langle\\overline{W}_3|,\\\\\nQ_3&=P_1-Q_1,& Q_4&=P_2-Q_2,\\\\\nQ_5&=|000\\rangle\\langle 000|,& Q_6&=|111\\rangle\\langle 111|.\n\\end{aligned}\n$$\n\nThe paper gives the two-outcome PPT measurement $(M',I-M')$ with\n\n$$\nM'=Q_1+\\tfrac{1}{2} Q_2+0Q_3+0Q_4+\\tfrac{2}{3} Q_5+\\tfrac{1}{12}Q_6.\n$$\n\nDoes $(M',I-M')$ belong to the class of separable measurements (SEP)? Equivalently, are $M'$ and $I-M'$ both fully separable across the three individual qubits?",
+          "title": "Is the optimal three-qubit W-state PPT measurement separable?",
+          "value": "The measurement attains the PPT minimum of the observational entropy on the three-qubit W state. SEP membership would show that the same value is achieved within the smaller class of separable measurements."
+        },
+        "zh": {
+          "statement": "在三量子比特空间 $(\\mathbb C^2)^{\\otimes 3}$ 上，按顺序记计算基为 $|abc\\rangle$，定义\n\n$$\n|W_3\\rangle=\\frac{|100\\rangle+|010\\rangle+|001\\rangle}{\\sqrt{3}},\n\\qquad\n|\\overline{W}_3\\rangle=\\frac{|011\\rangle+|101\\rangle+|110\\rangle}{\\sqrt{3}}.\n$$\n\n对 $j=1,2$，令 $P_j$ 为恰有 $j$ 个比特为 $1$ 的计算基向量所张成子空间上的投影。令\n\n$$\n\\begin{aligned}\nQ_1&=|W_3\\rangle\\langle W_3|,&\nQ_2&=|\\overline{W}_3\\rangle\\langle\\overline{W}_3|,\\\\\nQ_3&=P_1-Q_1,& Q_4&=P_2-Q_2,\\\\\nQ_5&=|000\\rangle\\langle 000|,& Q_6&=|111\\rangle\\langle 111|.\n\\end{aligned}\n$$\n\n论文给出的二结果 PPT 测量为 $(M',I-M')$，其中\n\n$$\nM'=Q_1+\\tfrac{1}{2} Q_2+0Q_3+0Q_4+\\tfrac{2}{3} Q_5+\\tfrac{1}{12}Q_6.\n$$\n\n$(M',I-M')$ 是否属于可分测量类（SEP）？等价地，$M'$ 和 $I-M'$ 是否都关于三个单量子比特张量因子完全可分？",
+          "title": "三量子比特 W 态的最优 PPT 测量是否可分？",
+          "value": "该测量达到三量子比特 W 态在 PPT 测量类中的最小观测熵。若它属于 SEP，则可分测量类也能达到同一数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leonardo Rossetti",
+          "Stefano Mancini",
+          "Andreas Winter",
+          "Joseph Schindler"
+        ],
+        "locator": "§ X, “4. W states”, printed and PDF p. 23, left column, the paragraph following Eq. (83) ending “leaving open the question of whether (M′, 𝟙 − M′) belongs to the SEP class.”",
+        "path": "README.md",
+        "prior_credit": "Leonardo Rossetti, Stefano Mancini, Andreas Winter and Joseph Schindler posed the problem in arXiv:2510.10058v1. TrureTuring provides the fixed formal refutation. The fixed declaration refutes the conjunction by ruling out a fully separable decomposition for the complementary effect.",
+        "revision": "5f8efe5958eda1a9fcae80bf5dca95f749ddfb97",
+        "sha256": "ef14065319e709dd854d53435cd504c6077fafe9d70a267887d4611963b55f74"
+      },
+      "state": "preparing",
+      "target_digest": "a98c13be7511146bbc2c0db1460040e36b04ec3f3fba611401ba95d34abaef14"
+    }
+  }
 }
